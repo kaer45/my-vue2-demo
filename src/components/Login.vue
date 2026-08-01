@@ -56,9 +56,10 @@ export default {
       console.log('登录信息', this.username, this.password)
       if (this.username === 'admin' && this.password === '123456') {
         alert('登录成功！')
+        //存储token
+        localStorage.setItem('token', 'user-login-token')
         //跳转到首页
         this.$router.push('/home')
-        // 这里后续：保存token、跳转页面
       } else {
         this.errorMsg = '账号或密码错误'
       }

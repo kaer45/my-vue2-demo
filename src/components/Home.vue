@@ -3,14 +3,25 @@
     <div class="home-card">
       <h2>🏠 首页 Home</h2>
       <p class="welcome-text">欢迎登录系统！</p>
-      <button class="jump-btn" @click="$router.push('/about')">跳转到关于页面</button>
+      <div class="btn-group">
+        <button class="btn primary" @click="$router.push('/about')">跳转到关于页面</button>
+        <button class="btn danger" @click="logout">退出登录</button>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
 export default {
-  name: 'Home'
+  name: 'Home',
+  methods: {
+    logout() {
+      //1.删除token
+      localStorage.removeItem('token')
+      //2.跳转到登录页面
+      this.$router.push('/login')
+    }
+  }
 }
 </script>
 
@@ -43,24 +54,46 @@ export default {
   margin: 0 0 30px;
 }
 
-.jump-btn {
+.btn-group {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+}
+
+.btn {
   padding: 12px 26px;
   border: none;
   border-radius: 8px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: #ffffff;
   font-size: 15px;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
-.jump-btn:hover {
-  opacity: 0.9;
+.btn:hover {
   transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #ffffff;
+}
+
+.btn.primary:hover {
+  opacity: 0.9;
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
 
-.jump-btn:active {
-  transform: translateY(0);
+.btn.danger {
+  background: linear-gradient(135deg, #f56c6c, #e04444);
+  color: #fff;
+}
+
+.btn.danger:hover {
+  opacity: 0.9;
+  box-shadow: 0 4px 12px rgba(245, 108, 108, 0.3);
 }
 </style>

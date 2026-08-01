@@ -34,4 +34,30 @@ const router = new VueRouter({
     routes
 })
 
+// ========== 全局前置路由守卫 ==========
+router.beforeEach((to, from, next) => {
+  // 获取登录凭证，登录成功后存入localStorage
+  const token = localStorage.getItem('token')
+
+  // 情况1：想去登录页
+  if (to.path === '/login') {
+    // 如果已经登录，禁止进入登录页，直接跳首页
+    if (token) {
+      next('/home')
+    } else {
+      // 未登录，正常进入登录页
+      next()
+    }
+  } else {
+    // 情况2：想去home/about等需要权限的页面
+    if (token) {
+      // 存在token，已登录，放行
+      next()
+    } else {
+      // 没有登录，强制跳登录页
+      next('/login')
+    }
+  }
+})
+
 export default router
