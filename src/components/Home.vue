@@ -2,7 +2,7 @@
   <div class="home">
     <div class="home-card">
       <h2>🏠 首页 Home</h2>
-      <p class="welcome-text">欢迎登录系统！</p>
+      <p class="welcome-text">欢迎你，{{ username }}！</p>
       <div class="btn-group">
         <button class="btn primary" @click="$router.push('/about')">跳转到关于页面</button>
         <button class="btn danger" @click="logout">退出登录</button>
@@ -14,11 +14,22 @@
 <script>
 export default {
   name: 'Home',
+  data(){
+    return{
+      username:''
+    }
+  },
+  // 页面一加载就读取本地存储的用户名
+  created() {
+    this.username = localStorage.getItem('V2-username') || '访客'
+  },
   methods: {
     logout() {
       //1.删除token
       localStorage.removeItem('token')
-      //2.跳转到登录页面
+      //2/删除V2-username
+      localStorage.removeItem('V2-username')
+      //3.跳转到登录页面
       this.$router.push('/login')
     }
   }

@@ -29,8 +29,9 @@
 </template>
 
 <script>
+import { loginApi } from '../api/login.js'
 export default {
-  name: 'App',
+  name: 'Login',
   data() {
     return {
       username: '',
@@ -39,7 +40,7 @@ export default {
     }
   },
   methods: {
-    login() {
+    async login() {
       // 1.表单校验
       if (!this.username) {
         this.errorMsg = '账号不能为空'
@@ -52,16 +53,24 @@ export default {
       // 清空错误信息
       this.errorMsg = ''
 
-      // 2.模拟登录接口（后续替换成真实axios请求）
-      console.log('登录信息', this.username, this.password)
-      if (this.username === 'admin' && this.password === '123456') {
-        alert('登录成功！')
-        //存储token
-        localStorage.setItem('token', 'user-login-token')
-        //跳转到首页
-        this.$router.push('/home')
-      } else {
-        this.errorMsg = '账号或密码错误'
+      try {
+        // 调用后端登录接口
+        const res = await loginApi({
+          username: this.username,
+          password: this.password
+        })
+        // 根据你后端返回的数据格式修改判断条件
+        if (res.code === 1) {
+          alert('登录成功')
+          // 后端返回token，保存到本地
+          localStorage.setItem('token', res.data.token)
+          localStorage.setItem('V2-username',res.data.username)
+          this.$router.push('/home')
+        } else {
+          this.errorMsg = res.msg
+        }
+      } catch (err) {
+        this.errorMsg = '网络异常，请稍后重试'
       }
     }
   }
